@@ -462,7 +462,7 @@
             
             <button style="padding: 8px 15px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="descargarBackup()">Descargar Backup</button>
             <button style="padding: 8px 15px; background: #f39c12; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="exportarExcel()">Exportar a Excel</button>
-            <button style="padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="cargarPrestamos()">Actualizar Tabla</button>
+            <button style="padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="cargarPrestamos()">Actualizar Tabla</button><button onclick="verPagados = !verPagados; cargarPrestamos();">Ver pagados / activos</button>
         </div>
     </div>
 </div>
@@ -910,7 +910,7 @@ async function consultarCobrosMensuales() {
         console.error('Error al consultar cobros del mes:', err);
     }
 }
-
+let verPagados = false;
         async function cargarPrestamos() {
             try {
                 const res = await fetch(`${API_URL}/loans`);
@@ -975,7 +975,12 @@ async function consultarCobrosMensuales() {
     rowClass = 'row-pagado';
     estrellas = '✅ (Pagado)';
 }
+if (esActivo) {
+  selectPago.innerHTML += `<option value="${p._id}">${nombreCliente} - Debe: $${saldoPendiente}</option>`;
+}
 
+const pagado = !esActivo || p.estado === 'CANCELADO' || p.estado === 'PAGADO';
+if (pagado !== verPagados) return;
                         tabla.innerHTML += `
             <tr class="${rowClass}">
                 <td><b>${nombreCliente}</b></td>
@@ -997,16 +1002,14 @@ async function consultarCobrosMensuales() {
                 </td>
             </tr>
         `;
-
-                        if (esActivo) {
-                            selectPago.innerHTML += `<option value="${p._id}">${nombreCliente} - Debe: $${saldoPendiente}</option>`;
-                        }
-                    });
-                }
-            } catch (err) {
-                console.error(err);
+        });
             }
+        } catch (err) {
+            console.error(err);
         }
+    }
+
+                        
 
         async function registrarGasto() {
     const descripcion = document.getElementById('descGasto').value;
