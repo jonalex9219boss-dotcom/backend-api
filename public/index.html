@@ -998,7 +998,7 @@ if (pagado !== verPagados) return;
                     ${esActivo ? `<button class="btn-wa" onclick="enviarRecordatorio('${nombreCliente}', '${cuota}', '${p.capitalRestante || p.saldoCapital || 0}', '${fechaFmt}')">Recordar</button>` : ''}
                     <button class="btn-edit" onclick="editarPrestamo('${p._id}', '${nombreCliente}', ${p.montoPrestado || 0}, ${p.interesPorcentaje || 0}, ${p.plazoMeses || 0}, '${fechaFmt}')">Editar</button>
                     <button class="btn-info" onclick="verHistorialCliente('${p._id}', '${nombreCliente}', '${p.cedula || p.clientId?.cedula || 'N/A'}', ${p.saldoPendiente || 0})">Historial</button>
-                    <button class="btn-danger" onclick="eliminarPrestamo('${p._id}', '${nombreCliente}')">🗑️</button>
+                    ${!pagado ? `<button class="btn-danger" onclick="eliminarPrestamo('${p._id}', '${nombreCliente}')">🗑️</button>` : ''}
                 </td>
             </tr>
         `;
