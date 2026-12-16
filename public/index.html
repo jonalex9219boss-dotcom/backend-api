@@ -377,7 +377,7 @@
         </div>
 
         <!-- NUEVA TARJETA 5: GESTIÓN DE CAJA E HISTORIAL DE INYECCIONES -->
-<div class="card grupo" data-grupo="caja">
+<div class="card grupo" data-grupo="capital">
     <h3>5. Gestión de Caja y Capital Inicial</h3>
     <small style="color: #aaa;">Inyección de Capital / Caja Inicial ($):</small>
     <input type="number" id="inputInyeccionCaja" placeholder="Ej: 5000000" style="margin: 5px 0; width: 100%;">
@@ -444,7 +444,7 @@
     </div>
 </div>
 
-        <div class="card">
+        <div class="card grupo" data-grupo="activos">
     <h3 style="color: #f39c12; margin-bottom: 12px;">6. Control de Préstamos Activos</h3>
     
     <!-- Contenedor flexible para alinear buscador y botones de forma limpia -->
@@ -487,7 +487,7 @@
             </table>
         </div>
 
-        <div class="card grupo" data-grupo="egresos" id="seccionGastos" style="margin-top: 30px;">
+        <div class="card grupo" data-grupo="historial egresos" id="seccionGastos" style="margin-top: 30px;">
             <h3>7. Historial de Pagos a Bancos y Egresos</h3>
             <table>
                 <thead>
@@ -1781,12 +1781,14 @@ window.mostrarGrupo = function (nombre) {
         </div>
     </div>
 </div>
-<div id="barra-nav" style="display:none;position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:space-around; background:#111; border-top:2px solid #ffd700; padding:8px 0; z-index:1000;">
-  <button onclick="mostrarGrupo('clientes')">👥<br><small>Clientes</small></button>
-  <button onclick="mostrarGrupo('prestamos')">💵<br><small>Préstamos</small></button>
-  <button onclick="mostrarGrupo('abonos')">🧾<br><small>Abonos</small></button>
-  <button onclick="mostrarGrupo('egresos')">🏦<br><small>Egresos</small></button>
-  <button onclick="mostrarGrupo('caja')">💰<br><small>Caja</small></button>
+<div id="barra-nav" style="display:none; position:fixed; left:0; right:0; bottom:0; overflow-x:auto; background:#111; border-top:2px solid #ffd700; padding:6px; gap:6px; z-index:1000;">
+  <button onclick="mostrarGrupo('clientes')" style="flex:0 0 auto; min-width:70px;">👥<br><small>Clientes</small></button>
+  <button onclick="mostrarGrupo('prestamos')" style="flex:0 0 auto; min-width:70px;">💵<br><small>Préstamos</small></button>
+  <button onclick="mostrarGrupo('abonos')" style="flex:0 0 auto; min-width:70px;">🧾<br><small>Abonos</small></button>
+  <button onclick="mostrarGrupo('egresos')" style="flex:0 0 auto; min-width:70px;">🏦<br><small>Egresos</small></button>
+  <button onclick="mostrarGrupo('capital')" style="flex:0 0 auto; min-width:70px;">💰<br><small>Capital</small></button>
+  <button onclick="mostrarGrupo('activos')" style="flex:0 0 auto; min-width:70px;">📋<br><small>Activos</small></button>
+  <button onclick="mostrarGrupo('historial')" style="flex:0 0 auto; min-width:70px;">📜<br><small>Historial</small></button>
 </div>
 
 </body>
