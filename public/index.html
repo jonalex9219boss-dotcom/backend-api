@@ -1662,7 +1662,12 @@ async function guardarCambiosCliente() {
         alert("Ocurrió un error al intentar conectar con el servidor.");
     }
 }
-
+window.mostrarGrupo = function (nombre) {
+  document.querySelectorAll('.grupo').forEach(g => {
+    g.style.display = (g.id === 'grupo-' + nombre) ? 'block' : 'none';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
     </script>
     <!-- Plantilla de Recibo Formal para Imprimir / PDF -->
 <div id="seccionRecibo" style="display: none;">
@@ -1772,6 +1777,13 @@ async function guardarCambiosCliente() {
             <button type="button" onclick="guardarCambiosCliente()" style="padding: 8px 15px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer;">Guardar Cambios</button>
         </div>
     </div>
+</div>
+<div id="barra-nav" style="position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:space-around; background:#111; border-top:2px solid #ffd700; padding:8px 0; z-index:1000;">
+  <button onclick="mostrarGrupo('clientes')">👥<br><small>Clientes</small></button>
+  <button onclick="mostrarGrupo('prestamos')">💵<br><small>Préstamos</small></button>
+  <button onclick="mostrarGrupo('abonos')">🧾<br><small>Abonos</small></button>
+  <button onclick="mostrarGrupo('egresos')">🏦<br><small>Egresos</small></button>
+  <button onclick="mostrarGrupo('caja')">💰<br><small>Caja</small></button>
 </div>
 
 </body>
