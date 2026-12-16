@@ -317,7 +317,7 @@
     </a>
 </div>
         <div class="container">
-            <div class="card">
+            <div class="card grupo" data-grupo="clientes">
                 <h3>1. Registrar Cliente</h3>
                 <input type="text" id="nombre" placeholder="Nombre completo">
                 <input type="text" id="cedula" placeholder="Cédula de ciudadanía">
@@ -326,7 +326,7 @@
                 <button onclick="registrarCliente()">Guardar Cliente</button>
             </div>
 
-            <div class="card">
+            <div class="card grupo" data-grupo="prestamos">
                 <h3>2. Crear Préstamo</h3>
                 <select id="selectCliente">
                     <option value="">Seleccione un Cliente...</option>
@@ -339,7 +339,7 @@
                 <button onclick="crearPrestamo()">Generar Préstamo</button>
             </div>
 
-            <div class="card">
+            <div class="card grupo" data-grupo="abonos">
                 <h3>3. Registrar Pago / Abono</h3>
                 <select id="selectPrestamo">
                     <option value="">Seleccione Préstamo...</option>
@@ -362,7 +362,7 @@
                 <button onclick="registrarPago()">Registrar Abono</button>
             </div>
 
-            <div class="card">
+            <div class="card grupo" data-grupo="egresos">
                 <h3>4. Registrar Pago a Banco / Gastos</h3>
                 <input type="text" id="descGasto" placeholder="Ej: Cuota Banco Davivienda">
                 <input type="number" id="montoGasto" placeholder="Monto Pagado ($)">
@@ -377,7 +377,7 @@
         </div>
 
         <!-- NUEVA TARJETA 5: GESTIÓN DE CAJA E HISTORIAL DE INYECCIONES -->
-<div class="card">
+<div class="card grupo" data-grupo="caja">
     <h3>5. Gestión de Caja y Capital Inicial</h3>
     <small style="color: #aaa;">Inyección de Capital / Caja Inicial ($):</small>
     <input type="number" id="inputInyeccionCaja" placeholder="Ej: 5000000" style="margin: 5px 0; width: 100%;">
@@ -487,7 +487,7 @@
             </table>
         </div>
 
-        <div class="card" id="seccionGastos" style="margin-top: 30px; display: none;">
+        <div class="card grupo" data-grupo="egresos" id="seccionGastos" style="margin-top: 30px;">
             <h3>6. Historial de Pagos a Bancos y Egresos</h3>
             <table>
                 <thead>
@@ -549,9 +549,11 @@
 }
 
         function mostrarPanel() {
+        document.getElementById('barra-nav').style.display = 'flex';
+mostrarGrupo('clientes');
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('seccionGastos').style.display = 'block'; // Muestra la tabla de gastos
+    document.getElementById('seccionGastos').style.display = 'block'; 
     cargarTodo();
 }
 
@@ -1664,7 +1666,8 @@ async function guardarCambiosCliente() {
 }
 window.mostrarGrupo = function (nombre) {
   document.querySelectorAll('.grupo').forEach(g => {
-    g.style.display = (g.id === 'grupo-' + nombre) ? 'block' : 'none';
+    const coincide = g.id === 'grupo-' + nombre || g.dataset.grupo === nombre;
+    g.classList.toggle('activo', coincide);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
@@ -1778,7 +1781,7 @@ window.mostrarGrupo = function (nombre) {
         </div>
     </div>
 </div>
-<div id="barra-nav" style="position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:space-around; background:#111; border-top:2px solid #ffd700; padding:8px 0; z-index:1000;">
+<div id="barra-nav" style="display:none;position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:space-around; background:#111; border-top:2px solid #ffd700; padding:8px 0; z-index:1000;">
   <button onclick="mostrarGrupo('clientes')">👥<br><small>Clientes</small></button>
   <button onclick="mostrarGrupo('prestamos')">💵<br><small>Préstamos</small></button>
   <button onclick="mostrarGrupo('abonos')">🧾<br><small>Abonos</small></button>
