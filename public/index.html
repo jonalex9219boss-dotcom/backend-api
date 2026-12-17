@@ -230,6 +230,23 @@
         .activo { background-color: #5c3c00; color: #ffca28; }
         .pagado { background-color: #004d25; color: #69f0ae; }
         .stars { color: #f1c40f; font-size: 14px; letter-spacing: 2px; }
+
+        #barra-nav { gap: 2px; padding: 4px 2px; }
+#barra-nav button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  border-radius: 6px !important;
+}
+#barra-nav button small {
+  font-size: 9px !important;
+  display: block;
+}
+body { padding-bottom: 64px; }
     </style>
     <!-- Configuración para PWA e Icono en Celular -->
 <link rel="icon" href="/logoapp.png" type="image/png">
@@ -1782,13 +1799,13 @@ window.mostrarGrupo = function (nombre) {
     </div>
 </div>
 <div id="barra-nav" style="display:none; position:fixed; left:0; right:0; bottom:0; overflow-x:auto; background:#111; border-top:2px solid #ffd700; padding:6px; gap:6px; z-index:1000;">
-  <button onclick="mostrarGrupo('clientes')" style="flex:0 0 auto; min-width:70px;">👥<br><small>Clientes</small></button>
-  <button onclick="mostrarGrupo('prestamos')" style="flex:0 0 auto; min-width:70px;">💵<br><small>Préstamos</small></button>
-  <button onclick="mostrarGrupo('abonos')" style="flex:0 0 auto; min-width:70px;">🧾<br><small>Abonos</small></button>
-  <button onclick="mostrarGrupo('egresos')" style="flex:0 0 auto; min-width:70px;">🏦<br><small>Egresos</small></button>
-  <button onclick="mostrarGrupo('capital')" style="flex:0 0 auto; min-width:70px;">💰<br><small>Capital</small></button>
-  <button onclick="mostrarGrupo('activos')" style="flex:0 0 auto; min-width:70px;">📋<br><small>Activos</small></button>
-  <button onclick="mostrarGrupo('historial')" style="flex:0 0 auto; min-width:70px;">📜<br><small>Historial</small></button>
+  <button onclick="mostrarGrupo('clientes')">👥<br><small>Clientes</small></button>
+  <button onclick="mostrarGrupo('prestamos')">💵<br><small>Préstamos</small></button>
+  <button onclick="mostrarGrupo('abonos')">🧾<br><small>Abonos</small></button>
+  <button onclick="mostrarGrupo('egresos')">🏦<br><small>Egresos</small></button>
+  <button onclick="mostrarGrupo('capital')">💰<br><small>Capital</small></button>
+  <button onclick="mostrarGrupo('activos')">📋<br><small>Activos</small></button>
+  <button onclick="mostrarGrupo('historial')">📜<br><small>Historial</small></button>
 </div>
 
 </body>
