@@ -247,6 +247,13 @@
   display: block;
 }
 body { padding-bottom: 64px; }
+
+@media (max-width: 768px) {
+  body { overflow-x: hidden; }
+  .container { display: block !important; }
+  .card { width: auto !important; max-width: 100%; box-sizing: border-box; }
+  table { display: block; overflow-x: auto; max-width: 100%; }
+}
     </style>
     <!-- Configuración para PWA e Icono en Celular -->
 <link rel="icon" href="/logoapp.png" type="image/png">
