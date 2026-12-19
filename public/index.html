@@ -434,6 +434,7 @@ body { padding-bottom: 64px; }
         </table>
     </div>
 </div>
+</div>
 
         <!-- Tarjeta independiente para el Historial y Reversión por Fecha -->
 <div class="card mt-4 p-4 bg-dark rounded text-white">
@@ -448,7 +449,7 @@ body { padding-bottom: 64px; }
 </div>
 
         <!-- REPORTE MENSUAL DE COBROS -->
-<div class="card">
+<div class="card grupo mt-4 p-4 bg-dark rounded text-white" data-grupo="abonos"></div>
     <h3 style="color: #f39c12; margin-bottom: 12px;">📅 Consulta de Cobros por Mes</h3>
     
     <label style="font-size: 12px; color: #aaa;">Seleccionar Mes y Año:</label>
@@ -489,7 +490,6 @@ body { padding-bottom: 64px; }
             <button style="padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="cargarPrestamos()">Actualizar Tabla</button><button onclick="verPagados = !verPagados; cargarPrestamos();">Ver pagados / activos</button>
         </div>
     </div>
-</div>
             <table>
                 <thead>
                     <tr>
@@ -511,7 +511,7 @@ body { padding-bottom: 64px; }
             </table>
         </div>
 
-        <div class="card grupo" data-grupo="historial egresos" id="seccionGastos" style="margin-top: 30px;">
+        <div class="card grupo" data-grupo="historial" id="seccionGastos" style="margin-top: 30px;">
             <h3>7. Historial de Pagos a Bancos y Egresos</h3>
             <table>
                 <thead>
