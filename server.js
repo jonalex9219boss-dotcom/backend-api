@@ -14,7 +14,8 @@ app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
-app.use(express.static('public'));
+const path = require('path');
+app.use(express.static(path.join(__dirname, 'public')));
 
 // 3. Importamos y montamos las rutas de autenticación
 const authRoutes = require('./routes/authRoutes'); 
